@@ -10,6 +10,14 @@ If you are using the Steam version: [assets_p.dat](files/steam/assets_p.dat)
 
 For all other versions: [assets_p.dat](files/general/assets_p.dat)
 
+## Impact
+
+If you only play Midnight Club 2 unmodified, then this issue shouldn't affect you. This exploit requires modifying the game's files, so it won't affect you if you keep the game's original data files.
+
+However, the existence of this exploit means you can't trust mods that replace any of the game's .dat files (including `assets_p.dat` and `streams_pc.dat`). Unless you can completely trust the source of the mod, you should be weary of any replacement .dat files in a mod download. Since the files are entirely valid Zip files, it's unlikely that any antivirus or antimalware software can (or ever will) be able to recognize it as malware. A tool has been developed called the [MC2 Asset Archive Checker](https://github.com/LRFLEW) that can analyze any asset file and check for any buffer overflows. It is recommended that you run the tool on any asset files where you cannot completely trust the source of the file.
+
+[OpenMC2](https://github.com/LRFLEW/OpenMC2) (an open-source rewrite of the Midnight Club 2 engine) enabled DEP and ASLR in [@8e6277b](https://github.com/LRFLEW/OpenMC2/commit/8e6277b9d0fc8a63f4784b4ad593b0f04a533fc0), and fixed the buffer overflows in [@6a79ab5](https://github.com/LRFLEW/OpenMC2/commit/6a79ab52a41dd317ed042e9adb71df951ad67b5c). Both these changes will be included in the upcoming v0.0.2 release.
+
 ## Explanation
 
 The buffer overflow occurs in the function that loads the list of files stored in a DAT file (VA `0x005FD3A0` for non-Steam executables). This function loads the metadata for the files in the archive, including filename, size, and offset inside the archive file. The function branches into two parts: one that handles the "Optimized Archives" that the game comes with, and the other that processes Zip files. The handling of optimized archives loads the data with little processing, but Zip files requires parsing the headers for the metadata.
@@ -46,14 +54,6 @@ When these fields' length is larger than the allocated area, they overflow into 
 Address Space Layout Randomization (ASLR) would make it impractical to use this exploit. ASLR randomizes the addresses for the loaded code and data, so you wouldn't be able to reliably replace the return address with a usable value. The game appears to have been originally compiled in a way that allows it to make use of ASLR, as it has the relocations table necessary to make it work. However, ASLR was first implemented in Windows Vista, and the [Windows Vista compatibility patch](http://www.nicolaspeople.com/ch3rokeesblog/?p=33) ends up disabling it. It's not likely ASLR can be used on most versions of the executable, as the relocations table may not have been updated for modifications made, such as adding (or patching out) DRM.
 
 In addition, the Windows Vista patch also disables Data Execution Protection (DEP). DEP prevents certain operations on regions of memory. In particular, DEP prevents executing code from areas intended for data, including the stack. Since DEP is disabled, the overwritten return address can point to the stack, allowing an attacker to execute binary instructions loaded from the file. This means that this exploit can be used to execute any code the attacker desires. Similar to ASLR, it appears that the original executable supported DEP, but modifications made to the executable (including adding DRM) broke DEP support.
-
-## Impact
-
-If you only play Midnight Club 2 unmodified, then this issue shouldn't affect you. This exploit requires modifying the game's files, so it won't affect you if you keep the game's original data files.
-
-However, the existence of this exploit means you can't trust mods that replace any of the game's .dat files (including `assets_p.dat` and `streams_pc.dat`). Unless you can completely trust the source of the mod, you should be weary of any replacement .dat files in a mod download. Since the files are entirely valid Zip files, it's unlikely that any antivirus or antimalware software can (or ever will) be able to recognize it as malware. A tool has been developed called the [MC2 Asset Archive Checker](https://github.com/LRFLEW) that can analyze any asset file and check for any buffer overflows. It is recommended that you run the tool on any asset files where you cannot completely trust the source of the file.
-
-[OpenMC2](https://github.com/LRFLEW/OpenMC2) (an open-source rewrite of the Midnight Club 2 engine) enabled DEP and ASLR in [@8e6277b](https://github.com/LRFLEW/OpenMC2/commit/8e6277b9d0fc8a63f4784b4ad593b0f04a533fc0), and fixed the buffer overflows in [@6a79ab5](https://github.com/LRFLEW/OpenMC2/commit/6a79ab52a41dd317ed042e9adb71df951ad67b5c). Both these changes will be included in the upcoming v0.0.2 release.
 
 ## Attribution.
 

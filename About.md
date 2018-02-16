@@ -39,7 +39,7 @@ file->read(comment, commentLen);
 
 The function reserves these arrays on the stack. The stack holds function-local data, including the return address that lets the function know how to return to the function that called it. This function reserves 868 bytes when it is called. The first 256 bytes are for `comment[]`, the next 256 bytes are for `extra[]`, and the next 256 bytes are for `name[]`, with the remaining 100 bytes used for other variables. Remember that the stack reserves new memory in lower addresses than older stack memory. Inside the function, the stack looks like this:
 
-![A diagram of the stack, showing left to right: unreserved space, saved registers, local variables, name buffer, extra buffer, comment buffer, return address, and previous functions' stack data.](stack.png)
+![A diagram of the stack, showing left to right: unreserved space, saved registers, local variables, name buffer, extra buffer, comment buffer, return address, and previous functions' stack data.](/images/stack.png)
 
 When these fields' length is larger than the allocated area, they overflow into other memory. The name field first overflows into the extra buffer, and the extra field first overflows into the comment buffer. When the comment buffer overflows, the first value it overrides is the return address for the current function. If the value is overwritten with a random value, the game will most likely crash. However, if the address is replaced with the address of valid code, it will jump to that location and execute the code.
 

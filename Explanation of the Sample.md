@@ -1,4 +1,4 @@
-This is an explanation of how the provided sample for the exploit works. Make sure to read the [About page](About) before this. You should also have a basic understanding of x86 assembly to follow along. Specifically, you should understand registers, the stack, and the instructions `pop`, `mov`, `jmp`, `ret`, and `call`. This document will be using the Intel syntax for x86.
+This is an explanation of how the provided sample for the exploit works. Make sure to read the [About page](https://github.com/LRFLEW/MC2OverflowCheck/wiki/About-the-Exploit) before this. You should also have a basic understanding of x86 assembly to follow along. Specifically, you should understand registers, the stack, and the instructions `pop`, `mov`, `jmp`, `ret`, and `call`. This document will be using the Intel syntax for x86.
 
 ## Summary
 
